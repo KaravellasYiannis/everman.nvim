@@ -22,6 +22,9 @@ util.load = function(generated_syntax, name)
 	end
 
 	vim.o.termguicolors = true
+	if vim.o.guicursor ~= "" then
+		vim.opt.guicursor:prepend("a:Cursor/lCursor")
+	end
 	vim.g.colors_name = name
 
 	util.generate_highlights(generated_syntax)

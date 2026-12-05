@@ -6,7 +6,7 @@ Everman is a Neovim colorscheme based on the medium palette of
 ## What changed
 
 - `everman` uses a darker green-gray background (`#1f2624`) and warm beige text.
-  `everman-forest` keeps the original medium palette. Both share the original
+  `everman-forest` keeps the original medium dark palette. Both share a sage
   light palette and use Neovim's `background` setting.
 - Constants, macros, enum members, numbers, and booleans are blue. Function
   parameters are purple and italic; fields, properties, and delimiters use the

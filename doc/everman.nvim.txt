@@ -3,9 +3,9 @@
 Everman is based on the medium palette of Everforest.nvim. It offers:
 
 - `everman`: a darker green-gray background with warm beige text.
-- `everman-forest`: the original medium palette.
+- `everman-forest`: the original medium dark palette.
 
-Both variants share a light palette and use the 'background' setting.
+Both variants share a sage light palette and use the 'background' setting.
 
 ==============================================================================
 USAGE                                                          *everman.nvim*

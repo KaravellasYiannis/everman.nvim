@@ -108,12 +108,17 @@ highlights.generate_syntax = function(palette, options)
 		end
 	end
 
+	local line_number_fg = set_colour_based_on_ui_contrast(palette.bg5, palette.grey0)
+	if vim.o.background == "light" then
+		line_number_fg = set_colour_based_on_ui_contrast(palette.grey0, palette.grey1)
+	end
+
 	---@type Everman.Highlights
 	local syntax = {
 		ColorColumn = syntax_entry(palette.none, palette.bg1),
 		Conceal = syntax_entry(set_colour_based_on_ui_contrast(palette.bg5, palette.grey0), palette.none),
 		CurSearch = { link = "IncSearch" },
-		Cursor = syntax_entry(palette.none, palette.none, { styles.reverse }),
+		Cursor = syntax_entry("#000000", "#00ff00"),
 		lCursor = { link = "Cursor" },
 		CursorIM = { link = "Cursor" },
 		CursorColumn = syntax_entry(palette.none, palette.bg1),
@@ -137,12 +142,12 @@ highlights.generate_syntax = function(palette, options)
 		IncSearch = syntax_entry(palette.bg0, palette.red),
 		Substitute = syntax_entry(palette.bg0, palette.yellow),
 		LineNr = syntax_entry(
-			set_colour_based_on_ui_contrast(palette.bg5, palette.grey0),
+			line_number_fg,
 			(options.sign_column_background == "linenr" and options.transparent_background_level > 0 and palette.bg1)
 				or palette.none
 		),
-		LineNrAbove = syntax_entry(set_colour_based_on_ui_contrast(palette.bg5, palette.grey0), palette.none),
-		LineNrBelow = syntax_entry(set_colour_based_on_ui_contrast(palette.bg5, palette.grey0), palette.none),
+		LineNrAbove = syntax_entry(line_number_fg, palette.none),
+		LineNrBelow = syntax_entry(line_number_fg, palette.none),
 		MatchParen = syntax_entry(palette.none, palette.bg4),
 		ModeMsg = syntax_entry(palette.fg, palette.none, { styles.bold }),
 		MoreMsg = syntax_entry(palette.yellow, palette.none, { styles.bold }),
