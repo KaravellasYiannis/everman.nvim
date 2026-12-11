@@ -276,25 +276,25 @@ highlights.generate_syntax = function(palette, options)
 		DiagnosticVirtualTextHint = { link = "VirtualTextHint" },
 		DiagnosticVirtualTextOk = { link = "VirtualTextOk" },
 		DiagnosticUnderlineError = syntax_entry(
-			palette.red,
+			palette.none,
 			options.diagnostic_text_highlight and palette.bg_red or palette.none,
 			{ styles.undercurl },
 			palette.red
 		),
 		DiagnosticUnderlineWarn = syntax_entry(
-			palette.yellow,
+			palette.none,
 			options.diagnostic_text_highlight and palette.bg_yellow or palette.none,
 			{ styles.undercurl },
 			palette.yellow
 		),
 		DiagnosticUnderlineInfo = syntax_entry(
-			palette.blue,
+			palette.none,
 			options.diagnostic_text_highlight and palette.bg_blue or palette.none,
 			{ styles.undercurl },
 			palette.blue
 		),
 		DiagnosticUnderlineHint = syntax_entry(
-			palette.purple,
+			palette.none,
 			options.diagnostic_text_highlight and palette.bg_purple or palette.none,
 			{ styles.undercurl },
 			palette.purple
