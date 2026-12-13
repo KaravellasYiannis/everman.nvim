@@ -90,9 +90,42 @@ local dark_overrides = {
 	bg_purple = "#403742",
 }
 
+local dracula_overrides = {
+	fg = "#f8f8f2",
+	red = "#ff79c6",
+	orange = "#ffb86c",
+	yellow = "#f1fa8c",
+	green = "#50fa7b",
+	aqua = "#ff79c6",
+	blue = "#8be9fd",
+	purple = "#bd93f9",
+	grey0 = "#6272a4",
+	grey1 = "#8796c3",
+	grey2 = "#a9b5d6",
+	statusline1 = "#bd93f9",
+	statusline2 = "#50fa7b",
+	statusline3 = "#ff79c6",
+	bg_dim = "#21222c",
+	bg0 = "#282a36",
+	bg1 = "#303241",
+	bg2 = "#383a4a",
+	bg3 = "#44475a",
+	bg4 = "#4d5168",
+	bg5 = "#585f7d",
+	bg_visual = "#44475a",
+	bg_red = "#492f3b",
+	bg_green = "#304637",
+	bg_blue = "#31444f",
+	bg_yellow = "#434638",
+	bg_purple = "#3e3550",
+}
+
 ---Generates the colour palette based on the user's config
 M.generate_palette = function(options, theme, name)
 	local overrides = theme == "dark" and name ~= "everman-forest" and dark_overrides or {}
+	if theme == "dark" and name == "everman-dracula" then
+		overrides = dracula_overrides
+	end
 	---@type Everman.Palette
 	local combined_palette = vim.tbl_extend("force", base_palette[theme], backgrounds[theme], overrides)
 	options.colours_override(combined_palette)

@@ -6,14 +6,22 @@ Everman is a Neovim colorscheme based on the medium palette of
 ## What changed
 
 - `everman` uses a darker green-gray background (`#1f2624`) and warm beige text.
-  `everman-forest` keeps the original medium dark palette. Both share a sage
-  light palette and use Neovim's `background` setting.
+  `everman-forest` keeps the original medium dark palette. `everman-dracula`
+  uses the [Dracula](https://draculatheme.com/contribute) dark palette with
+  Everman's highlighting. All variants use the shared sage palette when
+  Neovim's `background` is `light`.
 - Constants, macros, enum members, numbers, and booleans are blue. Function
   parameters are purple and italic; fields, properties, and delimiters use the
   normal foreground.
 - Diffview Plus uses muted blue for changes, Neogit has stronger inline diff
-  contrast, and CodeDiff uses softer inline highlights. Both variants have a
+  contrast, and CodeDiff uses softer inline highlights. All variants have a
   matching Lualine theme.
+
+### Everman Dracula
+
+![Everman Dracula desktop preview in Omarchy](assets/everman-dracula.jpg)
+
+Wallpaper: [The Death of Socrates](https://commons.wikimedia.org/wiki/File:The_Death_of_Socrates_MET_DT40.jpg) by Jacques-Louis David.
 
 ## Installation
 
@@ -45,7 +53,8 @@ Plug 'KaravellasYiannis/everman.nvim'
 call plug#end()
 ```
 
-Run `:PlugInstall`, then use `:colorscheme everman` (or `:colorscheme everman-forest`).
+Run `:PlugInstall`, then use `:colorscheme everman`, `:colorscheme everman-forest`,
+or `:colorscheme everman-dracula`.
 
 For Lualine, use `options.theme = "auto"` to follow the active variant. See
 `:help everman.nvim` for customization.

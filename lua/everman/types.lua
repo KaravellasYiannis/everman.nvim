@@ -3,7 +3,7 @@
 ---@field setup fun(opts: Everman.SetupOptions?)
 ---@field load fun(name: Everman.Variant?)
 
----@alias Everman.Variant "everman" | "everman-forest"
+---@alias Everman.Variant "everman" | "everman-forest" | "everman-dracula"
 
 ---@class Everman.Config
 ---@field transparent_background_level 0 | 1 | 2
