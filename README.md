@@ -1,29 +1,22 @@
 # Everman.nvim
 
-Everman is a Neovim colorscheme based on the medium palette of
-[Everforest.nvim](https://github.com/neanias/everforest-nvim).
+Everman is a Neovim colorscheme based on
+[Everforest.nvim](https://github.com/neanias/everforest-nvim)'s medium palette.
 
-## What changed
+## Variants
 
-- `everman` uses a darker green-gray background (`#1f2624`) and warm beige text.
-  `everman-forest` keeps the original medium dark palette. `everman-dracula`
-  uses the [Dracula](https://draculatheme.com/contribute) dark palette with
-  Everman's highlighting. All variants use the shared sage palette when
-  Neovim's `background` is `light`.
-- Constants, macros, enum members, numbers, and booleans are blue. Function
-  parameters are purple and italic; fields, properties, and delimiters use the
-  normal foreground.
-- Diffview Plus uses muted blue for changes, Neogit has stronger inline diff
-  contrast, and CodeDiff uses softer inline highlights. All variants have a
-  matching Lualine theme.
+| Colorscheme | Dark palette |
+| --- | --- |
+| `everman` | Dark green-gray (`#1f2624`) with warm beige text |
+| `everman-forest` | Original Everforest medium palette |
+| `everman-dracula` | [Dracula](https://draculatheme.com/contribute) with Everman highlights |
 
-### Everman Dracula
-
-![Everman Dracula desktop preview in Omarchy](assets/everman-dracula.jpg)
-
-Wallpaper: [The Death of Socrates](https://commons.wikimedia.org/wiki/File:The_Death_of_Socrates_MET_DT40.jpg) by Jacques-Louis David.
+All three use the same sage palette when `background=light`. To switch
+variants, run `:colorscheme` followed by the name from the table.
 
 ## Installation
+
+These examples load `everman`. Replace the colorscheme name to use another variant.
 
 ### lazy.nvim
 
@@ -53,44 +46,33 @@ Plug 'KaravellasYiannis/everman.nvim'
 call plug#end()
 ```
 
-Run `:PlugInstall`, then use `:colorscheme everman`, `:colorscheme everman-forest`,
-or `:colorscheme everman-dracula`.
-
-For Lualine, use `options.theme = "auto"` to follow the active variant. See
-`:help everman.nvim` for customization.
+Run `:PlugInstall`, then `:colorscheme everman`.
 
 ## Configuration
 
-Setup is optional. To override a setting, pass it to `require("everman").setup()`
-before loading the colorscheme. In the lazy.nvim example, put the setup call
-inside `config`, before `vim.cmd.colorscheme()`. Omitted settings keep their defaults.
+Setup is optional. To change the defaults, call `require("everman").setup()`
+before loading the colorscheme (inside `config` for lazy.nvim).
 
-```lua
-require("everman").setup({
-  transparent_background_level = 0, -- 0: opaque, 1: transparent, 2: include more UI
-  italics = false, -- Optional italics for keywords; parameters are already italic
-  disable_italic_comments = false, -- Set to true for non-italic comments
-  sign_column_background = "none", -- "grey": shade signs/folds; "linenr": include line numbers
-  ui_contrast = "low", -- "high" makes line numbers and related UI more distinct
-  dim_inactive_windows = false,
-  diagnostic_text_highlight = false, -- Shade diagnostic text
-  diagnostic_virtual_text = "coloured", -- Use "grey" for muted inline diagnostics
-  diagnostic_line_highlight = false, -- Shade lines in supported integrations
-  spell_foreground = false, -- Color misspelled text as well as its undercurl
-  show_eob = true, -- Set to false to hide end-of-buffer markers
-  float_style = "bright", -- "dim" or "blend"; a border helps distinguish blended floats
-  inlay_hints_background = "none", -- Use "dimmed" to shade inlay hints
-  colours_override = function(palette) end, -- Edit the palette before groups are built
-  on_highlights = function(groups, palette) end, -- Edit individual highlight groups
-})
-vim.cmd.colorscheme("everman")
-```
+| Option | Default | What it controls |
+| --- | --- | --- |
+| `transparent_background_level` | `0` | `0`: opaque, `1`: transparent, `2`: more UI transparency |
+| `italics` | `false` | Italics for keywords and related groups; parameters are already italic |
+| `disable_italic_comments` | `false` | Set to `true` for non-italic comments |
+| `sign_column_background` | `"none"` | `"grey"` shades signs and folds; `"linenr"` includes line numbers |
+| `ui_contrast` | `"low"` | `"high"` makes line numbers and related UI more distinct |
+| `dim_inactive_windows` | `false` | Dim inactive windows |
+| `diagnostic_text_highlight` | `false` | Shade diagnostic text |
+| `diagnostic_virtual_text` | `"coloured"` | Use `"grey"` for muted inline diagnostics |
+| `diagnostic_line_highlight` | `false` | Shade diagnostic lines in supported integrations |
+| `spell_foreground` | `false` | Color misspelled text as well as its undercurl |
+| `show_eob` | `true` | Show end-of-buffer markers |
+| `float_style` | `"bright"` | Also accepts `"dim"` or `"blend"`; a border helps distinguish blended floats |
+| `inlay_hints_background` | `"none"` | Use `"dimmed"` to shade inlay hints |
 
 ### Override colors and highlights
 
-Use `colours_override` to update every group that uses a palette color. Use
-`on_highlights` when you only want to change a specific group. The second hook
-receives the palette after the first hook runs.
+The optional `colours_override` hook edits the palette before highlights are
+built. Use `on_highlights` to edit individual groups using the resulting palette.
 
 ```lua
 require("everman").setup({
@@ -105,8 +87,18 @@ require("everman").setup({
 vim.cmd.colorscheme("everman")
 ```
 
-See [the palette](lua/everman/colours.lua) for color keys and use `:Inspect` on
-text in Neovim to find its highlight group.
+See [the palette](lua/everman/colours.lua) for color keys, use `:Inspect` to find
+a highlight group, or run `:help everman.nvim` for more on setup.
+
+## Highlighting and integrations
+
+- Constants, macros, enum members, numbers, and booleans use the palette's blue
+  role. Parameters are purple and italic. Fields, properties, and delimiters
+  use the normal foreground.
+- Diffview Plus uses a muted highlight for changes, Neogit has stronger inline
+  diff contrast, and CodeDiff uses softer inline highlights.
+- Lualine has a matching theme for each variant. Set `options.theme = "auto"`
+  to follow the active colorscheme.
 
 ## License
 
