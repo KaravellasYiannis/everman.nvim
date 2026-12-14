@@ -1,0 +1,4 @@
+; extends
+
+(document
+  (string) @string)
