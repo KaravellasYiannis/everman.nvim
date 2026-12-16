@@ -148,7 +148,7 @@ highlights.generate_syntax = function(palette, options)
 		),
 		LineNrAbove = syntax_entry(line_number_fg, palette.none),
 		LineNrBelow = syntax_entry(line_number_fg, palette.none),
-		MatchParen = syntax_entry(palette.none, palette.bg4),
+		MatchParen = syntax_entry(palette.none, palette.none, { styles.underline }),
 		ModeMsg = syntax_entry(palette.fg, palette.none, { styles.bold }),
 		MoreMsg = syntax_entry(palette.yellow, palette.none, { styles.bold }),
 		NonText = syntax_entry(palette.bg4, palette.none),
